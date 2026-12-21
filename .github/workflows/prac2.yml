@@ -1,0 +1,14 @@
+name: Practice 2
+on: push
+jobs:
+  first-job:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Print Hello Shatanik
+        run: echo "Hello Shatanik"
+  second-job:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Print Hello World
+        run: echo "Hello World"
+  
