@@ -1,0 +1,10 @@
+name: Practice 1
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Print Greeting
+        run: echo "Hello Shatanik"
+      - name: Print Hello World
+        run: echo "Hello World"
