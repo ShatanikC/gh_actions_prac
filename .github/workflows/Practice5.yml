@@ -1,0 +1,10 @@
+name: Practice 5
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Check Python
+        run: python3 --version
+      - name: Test HTTP Endpoint
+        run: curl -fsSL https://httpbin.org/get | head -n 10
