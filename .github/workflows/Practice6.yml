@@ -1,0 +1,22 @@
+name: Greetings
+
+on: [pull_request_target, issues, push]
+
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+    - uses: actions/first-interaction@v1
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+        issue-message: "It seems this is an error!"
+        pr-message: "Greetings from Shatanik on making your pull request"
+    - name: Post push greeting on commit
+      if: github.event_name== 'push'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: gh api \ --method POST \ "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" \ -f body="Greetings from Shatanik on making your push request"
