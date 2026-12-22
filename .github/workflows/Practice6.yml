@@ -17,7 +17,7 @@ jobs:
         issue-message: "It seems this is an error!"
         pr-message: "Greetings from Shatanik on making your pull request"
     - name: Post push greeting on commit
-      if: github.event_name == 'push'
+      if: github.event_name == 'push' && !endsWith(github.actor, '[bot]') && !endsWith(github.triggering_actor,'[bot]')
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: gh api --method POST "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -f body="Greetings from Shatanik on making your push request"
