@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: Print Name
-        run: echo "Hello "${{ github.workspace }}"
+        run: echo "Hello ${{ github.workspace }}"
       - name: Install Python
         uses: actions/setup-python@v7
         with:
